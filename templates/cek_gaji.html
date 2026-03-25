@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Tabel Gaji</h2>
+
+<table border="1" cellpadding="5">
+<tr>
+    <th>Golongan</th>
+    <th>Masa Kerja</th>
+    <th>Nominal Gaji</th>
+</tr>
+
+{% for g in data %}
+<tr>
+    <td>{{ g.golongan }}</td>
+    <td>{{ g.masa_kerja }}</td>
+    <td>{{ g.gaji }}</td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}

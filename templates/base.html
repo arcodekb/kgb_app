@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>KGB BPPP Ambon</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        body{
+            margin:0;
+            background:#f4f6f9;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar{
+            width:230px;
+            min-height:100vh;
+            background:#1f4e79;
+            padding:20px;
+        }
+
+        .sidebar h4{
+            text-align:center;
+        }
+
+        .sidebar a{
+            display:block;
+            color:white;
+            text-decoration:none;
+            padding:10px;
+            margin-bottom:5px;
+            border-radius:4px;
+            font-size:14px;
+        }
+
+        .sidebar a:hover{
+            background:#163a5c;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content{
+            flex:1;
+        }
+
+        /* TOPBAR */
+
+        .topbar{
+            height:60px;
+            background:#2c6fb7;
+            color:white;
+        }
+
+        /* CARD STATISTIK */
+
+        .stat-card{
+            padding:20px;
+            border-radius:8px;
+            color:white;
+            box-shadow:0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .blue{
+            background:#0d6efd;
+        }
+
+        .yellow{
+            background:#ffc107;
+        }
+
+        .green{
+            background:#198754;
+        }
+
+        .red{
+            background:#dc3545;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="d-flex">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h4 class="text-white mb-4">
+            E-KGB<br>
+            BPPP Ambon
+        </h4>
+
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('berkala') }}">Daftar Berkala</a>
+        <a href="{{ url_for('monitoring_kgb') }}">Laporan Berkala</a>        
+        <a href="{{ url_for('cek_gaji') }}">Tabel Gaji</a>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main-content w-100">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar d-flex justify-content-between align-items-center px-4">
+
+            <h5 class="text-white m-0">
+                Balai Pelatihan dan Penyuluhan Perikanan Ambon
+            </h5>
+
+            <a href="{{ url_for('logout') }}" class="btn btn-light btn-sm">
+                Logout
+            </a>
+
+        </div>
+
+
+        <!-- CONTENT -->
+
+        <div class="container-fluid mt-4">
+
+            {% block content %}
+            {% endblock %}
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

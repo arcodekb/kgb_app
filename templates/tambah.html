@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Tambah Pegawai</h2>
+
+<form method="POST">
+    Nama: <input type="text" name="nama" required><br><br>
+    NIP: <input type="text" name="nip" required><br><br>
+    Golongan: <input type="text" name="golongan" required><br><br>
+    Masa Kerja: <input type="number" name="masa_kerja" required><br><br>
+    TMT Berkala: <input type="date" name="tmt_berkala" required><br><br>
+    <button type="submit">Simpan</button>
+</form>
+
+{% endblock %}

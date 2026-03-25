@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Edit Pegawai</h2>
+
+<form method="POST">
+    Nama: <input type="text" name="nama" value="{{ pegawai.nama }}"><br><br>
+    NIP: <input type="text" name="nip" value="{{ pegawai.nip }}"><br><br>
+    Golongan: <input type="text" name="golongan" value="{{ pegawai.golongan }}"><br><br>
+    Masa Kerja: <input type="number" name="masa_kerja" value="{{ pegawai.masa_kerja }}"><br><br>
+    TMT Berkala: <input type="date" name="tmt_berkala" value="{{ pegawai.tmt_berkala }}"><br><br>
+    <button type="submit">Update</button>
+</form>
+
+{% endblock %}

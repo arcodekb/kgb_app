@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Monitoring KGB Tahun {{ tahun }}</h2>
+
+<table border="1" cellpadding="6" width="60%">
+<tr>
+<th>Bulan</th>
+<th>Jumlah Pegawai</th>
+<th>Detail</th>
+</tr>
+
+{% for d in data %}
+<tr>
+<td>{{ d.bulan }}</td>
+<td>{{ d.jumlah }}</td>
+<td>
+<a href="/monitoring_kgb/{{ d.nomor }}">Lihat</a>
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

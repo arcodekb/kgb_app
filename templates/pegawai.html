@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Data Pegawai</h2>
+
+<a href="/tambah">Tambah Pegawai</a>
+
+<br><br>
+
+<form method="GET">
+    <input type="text" name="search" placeholder="Cari nama..." value="{{ request.args.get('search','') }}">
+    <button type="submit">Cari</button>
+</form>
+
+<br>
+
+<table border="1" cellpadding="8" cellspacing="0">
+<tr>
+    <th>Nama</th>
+    <th>NIP</th>
+    <th>Golongan</th>
+    <th>Masa Kerja</th>
+    <th>TMT Berkala</th>
+    <th>Aksi</th>
+</tr>
+
+{% for p in data %}
+<tr>
+    <td>{{ p.nama if p.nama else '-' }}</td>
+    <td>{{ p.nip if p.nip else '-' }}</td>
+    <td>{{ p.golongan if p.golongan else '-' }}</td>
+    <td>{{ p.masa_kerja if p.masa_kerja else '-' }}</td>
+
+    <!-- 🔥 FIX TMT -->
+    <td>
+        {% if p.tmt_berkala and p.tmt_berkala != 'NaT' %}
+            {{ p.tmt_berkala }}
+        {% else %}
+            -
+        {% endif %}
+    </td>
+
+    <td>
+        <a href="/edit/{{ loop.index0 }}">Edit</a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>SK Kenaikan Gaji Berkala</title>
+
+<style>
+@page {
+    size: 210mm 330mm;
+    margin: 2cm;
+}
+
+body {
+    font-family: "Times New Roman", serif;
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+/* KOP */
+.kop {
+    display: flex;
+    align-items: center;
+    border-bottom: 3px solid black;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+}
+
+.logo {
+    width: 85px;
+    margin-right: 10px;
+}
+
+/* SEMUA JUDUL JADI BIRU */
+.line1, .line2, .line3 {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    color: blue;
+    text-align: center;
+}
+
+.kop-text {
+    flex: 1;
+}
+
+/* ALAMAT */
+.alamat {
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    text-align: center;
+    margin-top: 3px;
+}
+
+/* KONTAK */
+.kontak {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 3px;
+}
+
+.biru {
+    color: blue;
+}
+
+/* TANGGAL */
+.tanggal {
+    text-align: right;
+    margin-top: 10px;
+}
+
+/* ISI */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+td {
+    padding: 2px 4px;
+    vertical-align: top;
+}
+
+.content {
+    text-align: justify;
+    margin-top: 10px;
+}
+
+/* TTD */
+.ttd {
+    width: 300px;
+    float: right;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.clear {
+    clear: both;
+}
+</style>
+
+<script>
+function formatTanggal() {
+    const bulan = [
+        "Januari","Februari","Maret","April","Mei","Juni",
+        "Juli","Agustus","September","Oktober","November","Desember"
+    ];
+
+    const today = new Date();
+    const tgl = today.getDate();
+    const bln = bulan[today.getMonth()];
+    const thn = today.getFullYear();
+
+    document.getElementById("tanggal").innerHTML =
+        "Ambon, " + tgl + " " + bln + " " + thn;
+}
+
+window.onload = function() {
+    formatTanggal();
+    window.print();
+}
+</script>
+
+</head>
+
+<body>
+
+<!-- KOP -->
+<div class="kop">
+    <!-- GANTI NAMA FILE SESUAI GAMBAR KAMU -->
+    <img src="logo.png" class="logo">
+
+    <div class="kop-text">
+        <div class="line1">KEMENTERIAN KELAUTAN DAN PERIKANAN</div>
+        <div class="line2">BADAN PENYULUHAN DAN PENGEMBANGAN SUMBER DAYA MANUSIA KELAUTAN DAN PERIKANAN</div>
+        <div class="line3">BALAI PELATIHAN DAN PENYULUHAN PERIKANAN AMBON</div>
+
+        <div class="alamat">
+            JL. DR. J. LEIMENA, RUMAH TIGA, KEC. TLK. AMBON, KOTA AMBON, MALUKU KODE POS 97233
+        </div>
+
+        <div class="kontak">
+            TELEPON (0911) 322710 (LACAK), FAKSIMILE (0911) 322711)<br>
+            LAMAN <span class="biru">www.kkp.go.id</span>
+            SUREL <span class="biru">bppp_ambon@kkp.go.id</span>
+        </div>
+    </div>
+</div>
+
+<div id="tanggal" class="tanggal"></div>
+
+<br>
+
+<table>
+<tr><td width="120">Nomor</td><td width="10">:</td><td>{{ nomor }}</td></tr>
+<tr><td>Lampiran</td><td>:</td><td>-</td></tr>
+<tr>
+<td>Hal</td><td>:</td>
+<td><b>Kenaikan Gaji Berkala<br>
+a.n {{ p.nama }}<br>
+NIP {{ p.nip }}</b></td>
+</tr>
+</table>
+
+<br>
+
+Yth.<br>
+Kepala Kantor Pelayanan<br>
+Perbendaharaan Negara {{ kota }}<br>
+di Tempat
+
+<div class="content">
+
+<p>
+Bersama ini diberitahukan bahwa sehubungan dengan telah dipenuhinya masa kerja dan syarat lainnya dari:
+</p>
+
+<table>
+<tr><td width="220">1. Nama</td><td width="10">:</td><td>{{ p.nama }}</td></tr>
+<tr><td>2. NIP</td><td>:</td><td>{{ p.nip }}</td></tr>
+<tr><td>3. Tempat/Tanggal Lahir</td><td>:</td><td>{{ p.ttl }}</td></tr>
+<tr><td>4. Golongan</td><td>:</td><td>{{ p.golongan }}</td></tr>
+<tr><td>5. Jabatan</td><td>:</td><td>{{ p.jabatan }}</td></tr>
+<tr><td>6. Unit Kerja</td><td>:</td><td>{{ p.unit }}</td></tr>
+</table>
+
+<p>
+Berdasarkan ketentuan yang berlaku, kepada pegawai tersebut diberikan kenaikan gaji berkala sehingga memperoleh:
+</p>
+
+<table>
+<tr><td width="220">7. Gaji Pokok Baru</td><td width="10">:</td><td>Rp {{ nominal }}</td></tr>
+<tr><td>8. Masa Kerja</td><td>:</td><td>{{ p.masa_kerja }}</td></tr>
+<tr><td>9. Dalam Golongan</td><td>:</td><td>{{ p.golongan }}</td></tr>
+<tr><td>10. Mulai Berlaku</td><td>:</td><td>{{ mulai }}</td></tr>
+</table>
+
+<p>
+Diharapkan agar pembayaran gaji dapat dilaksanakan sesuai ketentuan yang berlaku.
+</p>
+
+</div>
+
+<div class="ttd">
+    Kepala,<br><br><br><br>
+    <b>{{ pejabat }}</b><br>
+    NIP {{ nip_pejabat }}
+</div>
+
+<div class="clear"></div>
+
+<br><br>
+
+Tembusan:
+<ol>
+<li>Pejabat Pembuat Daftar Gaji</li>
+<li>Pegawai yang bersangkutan</li>
+</ol>
+
+</body>
+</html>
+

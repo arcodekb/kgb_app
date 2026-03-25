@@ -1,0 +1,118 @@
+/* ======================
+   GLOBAL
+====================== */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f4f6f9;
+}
+
+/* ======================
+   SIDEBAR
+====================== */
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    background: #2c3e50;
+    padding: 20px 0;
+    position: fixed;
+}
+
+.sidebar h3 {
+    color: white;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.sidebar a {
+    display: block;
+    color: #ecf0f1;
+    text-decoration: none;
+    padding: 12px 25px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background: #1abc9c;
+    padding-left: 35px;
+}
+
+/* ======================
+   MAIN CONTENT
+====================== */
+.main-content {
+    margin-left: 240px;
+}
+
+/* ======================
+   TOPBAR
+====================== */
+.topbar {
+    height: 60px;
+    background: #1abc9c;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 20px;
+    color: white;
+    font-weight: bold;
+}
+
+/* ======================
+   CONTENT WRAPPER
+====================== */
+.content {
+    padding: 30px;
+}
+
+/* ======================
+   CARD
+====================== */
+.card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+/* ======================
+   TABLE
+====================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+table thead {
+    background: #1abc9c;
+    color: white;
+}
+
+table th, table td {
+    padding: 10px;
+    text-align: center;
+}
+
+table tbody tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+table tbody tr:hover {
+    background-color: #dff9fb;
+}
+
+/* ======================
+   BUTTON
+====================== */
+.btn {
+    padding: 8px 15px;
+    background: #1abc9c;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.btn:hover {
+    background: #16a085;
+}
